@@ -18,6 +18,18 @@ Every result cites the code section and a source link, and says how well that va
 
 > **This is a pre-check, not an approval.** Codes are adopted and amended locally, and the fire authority decides. Have plans reviewed by a competent fire safety professional.
 
+## Roadmap and support
+
+This project is built and maintained by one student developer. To finish it and grow it into a full tool, I am looking for **sponsorship** or access to a **strong AI subscription / API credits**. That support would go directly into:
+
+- **AI features**: turning a photo, sketch or PDF of a venue into a plan automatically, explaining failed checks in plain language, and suggesting fixes (move a bar, widen a door, add an exit) until the plan passes.
+- **A catalog of plans**: ready-made, reusable layouts for common venues and event types (gala dinner, concert, conference, exhibition, wedding) that organisers can copy and adjust.
+- **A 3D planning helper**: an interactive 3D view of the venue to place stages, tables and exits and see walking routes and crowd density live.
+- **More countries**: the codes listed under "Planned next" below, starting with NFPA 101, Canada and the UAE, and a fully checked Kazakhstan set.
+- **A web app** so organisers without an AI client can use it in the browser.
+
+If you can help with sponsorship, credits or feedback, please open an issue in this repository or contact me through my GitHub profile.
+
 ## Countries
 
 | Id | Country | Code | Status |
