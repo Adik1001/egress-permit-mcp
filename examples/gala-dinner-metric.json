@@ -1,0 +1,27 @@
+{
+  "name": "Annual Charity Gala Dinner",
+  "venue": "Riverside Hall",
+  "date": "2027-03-14",
+  "organizer": "Example Events Ltd",
+  "jurisdiction": "GB-ENG-ADB",
+  "units": "m",
+  "room": { "name": "Main hall", "width": 30, "depth": 20 },
+  "sprinklered": false,
+  "expected_attendance": 450,
+  "zones": [
+    { "name": "Bar", "use": "bar", "rect": [0, 0, 10, 4] },
+    { "name": "Dance floor", "use": "dance_floor", "rect": [10, 4, 10, 6] },
+    { "name": "Dining left", "use": "dining_tables", "rect": [0, 4, 10, 16] },
+    { "name": "Dining centre", "use": "dining_tables", "rect": [10, 10, 10, 10] },
+    { "name": "Dining right", "use": "dining_tables", "rect": [20, 4, 10, 16] },
+    { "name": "AV and backstage", "use": "excluded", "rect": [20, 0, 10, 4] }
+  ],
+  "obstacles": [
+    { "name": "Stage", "rect": [10, 0, 10, 4] }
+  ],
+  "exits": [
+    { "name": "Main doors", "x": 15, "y": 20, "width": 2.4, "main": true },
+    { "name": "Fire exit A", "x": 0, "y": 12, "width": 1.2 },
+    { "name": "Fire exit B", "x": 30, "y": 12, "width": 1.2 }
+  ]
+}

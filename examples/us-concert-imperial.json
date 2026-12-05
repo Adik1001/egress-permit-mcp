@@ -1,0 +1,24 @@
+{
+  "name": "Warehouse Concert Night",
+  "venue": "Dock 9 Warehouse",
+  "date": "2027-06-05",
+  "jurisdiction": "US-IBC-2021",
+  "units": "ft",
+  "room": { "name": "Main floor", "width": 120, "depth": 80 },
+  "sprinklered": true,
+  "voice_alarm": false,
+  "zones": [
+    { "name": "Standing pit", "use": "standing", "rect": [0, 20, 120, 40] },
+    { "name": "Back bar area", "use": "bar", "rect": [0, 60, 120, 20] }
+  ],
+  "obstacles": [
+    { "name": "Stage", "rect": [40, 0, 40, 20] },
+    { "name": "Bar counter", "rect": [10, 70, 30, 4] },
+    { "name": "FOH desk", "rect": [52, 45, 16, 8] }
+  ],
+  "exits": [
+    { "name": "Main doors", "x": 60, "y": 80, "width_in": 144, "main": true },
+    { "name": "Side door west", "x": 0, "y": 30, "width_in": 72 },
+    { "name": "Side door east", "x": 120, "y": 30, "width_in": 72 }
+  ]
+}

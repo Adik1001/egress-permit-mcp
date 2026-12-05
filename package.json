@@ -1,0 +1,24 @@
+{
+  "name": "egress-permit-mcp",
+  "version": "0.1.0",
+  "description": "MCP server that pre-checks event floor plans (occupant load, exits, exit width, travel distance) against fire codes of several countries and builds a permit-pack report.",
+  "type": "module",
+  "main": "server.js",
+  "bin": {
+    "egress-permit-mcp": "server.js"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test/engine.test.js && node test/mcp-smoke.test.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": ["mcp", "fire-safety", "egress", "event-planning", "occupant-load", "permit"],
+  "license": "UNLICENSED",
+  "private": true,
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "zod": "^4.6.7"
+  }
+}

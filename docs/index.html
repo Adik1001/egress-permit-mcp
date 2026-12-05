@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>egress-permit-mcp: fire-exit pre-checks for event floor plans</title>
+<meta name="description" content="An MCP server that checks event floor plans against fire and building codes of 8 countries and writes a printable permit pack.">
+<style>
+  :root { --ink: #16181d; --muted: #5b6270; --line: #e3e6ea; --accent: #c2410c; --bg: #fbfaf8; --card: #fff; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; color: var(--ink); background: var(--bg); }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 0 22px; }
+  header { padding: 64px 0 36px; border-bottom: 1px solid var(--line); }
+  .tag { display: inline-block; font-size: 13px; letter-spacing: .04em; text-transform: uppercase; color: var(--accent); font-weight: 600; }
+  h1 { font-size: clamp(30px, 5vw, 46px); line-height: 1.12; margin: 10px 0 14px; letter-spacing: -0.02em; }
+  .lead { font-size: 19px; color: var(--muted); max-width: 680px; margin: 0 0 26px; }
+  .btns a { display: inline-block; margin: 0 10px 10px 0; padding: 11px 18px; border-radius: 8px; text-decoration: none; font-weight: 600; }
+  .primary { background: var(--ink); color: #fff; }
+  .secondary { border: 1px solid var(--ink); color: var(--ink); }
+  section { padding: 38px 0; border-bottom: 1px solid var(--line); }
+  h2 { font-size: 24px; margin: 0 0 16px; letter-spacing: -0.01em; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 18px; }
+  .card h3 { margin: 0 0 6px; font-size: 17px; }
+  .card p { margin: 0; color: var(--muted); font-size: 15px; }
+  ol.flow { padding-left: 22px; margin: 0; }
+  ol.flow li { margin: 6px 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 15px; background: var(--card); }
+  th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--line); }
+  th { font-size: 13px; text-transform: uppercase; letter-spacing: .03em; color: var(--muted); }
+  .ok { color: #138a36; font-weight: 600; } .part { color: #a16207; font-weight: 600; } .prov { color: #b91c1c; font-weight: 600; }
+  .ex { display: flex; gap: 18px; align-items: flex-start; flex-wrap: wrap; }
+  .ex img { width: 100%; max-width: 420px; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
+  .ex .list { flex: 1; min-width: 240px; }
+  .ex .list a { display: block; margin-bottom: 12px; font-weight: 600; color: var(--accent); }
+  pre { background: #16181d; color: #e9edf2; padding: 16px; border-radius: 10px; overflow-x: auto; font-size: 14px; }
+  .note { background: #fff7ed; border: 1px solid #fed7aa; border-radius: 10px; padding: 14px 16px; color: #7c2d12; }
+  footer { padding: 30px 0 50px; color: var(--muted); font-size: 14px; }
+  a { color: inherit; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <span class="tag">Model Context Protocol server · Node.js</span>
+    <h1>Fire-exit pre-checks for event floor plans, straight from your AI assistant</h1>
+    <p class="lead">Describe a venue to Claude or another MCP client. egress-permit-mcp checks how many people it can hold, whether there are enough exits wide enough, and how far anyone has to walk, against the fire codes of 8 countries, then writes a printable permit pack with every rule cited.</p>
+    <div class="btns">
+      <a class="primary" href="examples/gala-dinner-england.html">See an example permit pack</a>
+      <a class="secondary" href="https://github.com/Adik1001/egress-permit-mcp">View the code on GitHub</a>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <h2>What it checks</h2>
+    <div class="grid">
+      <div class="card"><h3>Occupant load</h3><p>People per zone from each country's floor-space factors: standing, dance floor, theatre rows, banquet tables, bars, fixed seats.</p></div>
+      <div class="card"><h3>Exits and widths</h3><p>Number of exits for the crowd and the width of each door and in total, using each country's own method, including losing the largest exit.</p></div>
+      <div class="card"><h3>Walking distance</h3><p>Distance to the nearest exit measured around the stage, bar and other obstacles on a fine grid, with a heat map of the floor.</p></div>
+      <div class="card"><h3>Maximum capacity</h3><p>The largest attendance the layout allows and which rule limits it, so organisers know what to change.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>How it works</h2>
+    <ol class="flow">
+      <li>The organiser describes the room, zones, stage and doors in chat, or shares a sketch.</li>
+      <li>The assistant turns it into a simple plan and calls the server's tools.</li>
+      <li>The server returns pass/fail for each rule with the code section, a source link and how well that value has been verified.</li>
+      <li><code>generate_permit_pack</code> writes an HTML pack: drawing, calculations, checks, checklist and sign-off page.</li>
+    </ol>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Example output</h2>
+    <div class="ex">
+      <img src="examples/warehouse-concert-us-plan.svg" alt="Floor plan of a warehouse concert with zones, exits and the longest walking route">
+      <div class="list">
+        <a href="examples/warehouse-concert-us.html">Warehouse concert, United States (IBC 2021) →</a>
+        <a href="examples/gala-dinner-england.html">Charity gala dinner, England (Approved Document B) →</a>
+        <p>Both packs were generated by the server's own test suite from the plans in <code>examples/</code>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Countries</h2>
+    <table>
+      <tr><th>Country</th><th>Code</th><th>Status</th></tr>
+      <tr><td>United States</td><td>IBC 2021 / IFC 2021 Ch. 10</td><td class="ok">verified</td></tr>
+      <tr><td>United Kingdom (England)</td><td>Approved Document B Vol 2</td><td class="ok">verified</td></tr>
+      <tr><td>Germany</td><td>Versammlungsstättenverordnung</td><td class="ok">verified</td></tr>
+      <tr><td>Australia</td><td>NCC 2025 Vol 1 Part D2</td><td class="ok">verified</td></tr>
+      <tr><td>India</td><td>NBC 2016 Part 4</td><td class="ok">verified</td></tr>
+      <tr><td>France</td><td>Règlement ERP, articles CO</td><td class="part">partial</td></tr>
+      <tr><td>Russia</td><td>СП 1.13130.2020 section 4.2</td><td class="part">partial</td></tr>
+      <tr><td>Kazakhstan</td><td>Tech. Regulation 405 + СП РК 2.02-101</td><td class="prov">provisional</td></tr>
+    </table>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Try it</h2>
+    <pre>git clone https://github.com/Adik1001/egress-permit-mcp
+cd egress-permit-mcp
+npm install
+npm test
+claude mcp add egress-permit -- node "$PWD/server.js"</pre>
+    <p>Nine tools: <code>list_jurisdictions</code>, <code>get_jurisdiction_rules</code>, <code>get_plan_template</code>, <code>calculate_occupant_load</code>, <code>check_event_plan</code>, <code>max_capacity</code>, <code>compare_jurisdictions</code>, <code>render_floor_plan_svg</code>, <code>generate_permit_pack</code>.</p>
+    <p class="note"><b>A pre-check, not an approval.</b> Codes are adopted and amended locally, and the fire authority decides. Plans should be reviewed by a competent fire safety professional.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">egress-permit-mcp · built by Adik1001 · <a href="https://github.com/Adik1001/egress-permit-mcp">source on GitHub</a></div>
+</footer>
+</body>
+</html>
