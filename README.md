@@ -1,5 +1,7 @@
 # egress-permit-mcp
 
+**Website and example reports:** https://adik1001.github.io/egress-permit-mcp/
+
 An MCP server that pre-checks **event floor plans** against fire and building codes from several countries and writes a printable **permit pack**.
 
 An event organiser describes a venue to their AI assistant (or gives it a sketch or photo). The assistant turns it into a simple plan: room, zones, stage/bar, exits. This server then checks it:
